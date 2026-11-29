@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FPS ��ͼ������ �� ����ʵ����</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">FPS MAP GENERATOR / PROTOTYPE 01</span><h1>����ʵ����</h1></div>
+    <div class="top-actions"><button id="save" class="subtle">���� JSON</button><label class="button subtle">���� JSON<input type="file" id="import" accept="application/json,.json" hidden /></label></div>
+  </header>
+  <main class="layout">
+    <aside class="panel controls">
+      <section><div class="section-head"><span class="index">01</span><h2>��������</h2></div><p class="note">������ͨ�й�ϵ���ٹ۲��������ˡ���ǰ�̶�Ϊ A / B ˫���㡣</p>
+        <label>��ͼ��ģ <select id="scale"><option value="compact">����</option><option value="medium" selected>�е�</option><option value="large">����</option></select></label>
+        <label>·�߷ḻ�� <input type="range" id="routes" min="1" max="3" value="2" /><span id="routesText" class="value">2 / 3</span></label>
+        <label>�ռ��� <select id="layers"><option value="1">����</option><option value="2" selected>�ֲ�����</option><option value="3">����</option></select></label>
+        <button id="generate" class="primary wide">����������</button>
+      </section>
+      <section><div class="section-head"><span class="index">02</span><h2>�ϴ��ο�ͼ</h2></div><p class="note">���ϴ�����ͼ��Ϊ����ͼ����ǰ�����Ӿ�ģ�ͷ����ϴ������Զ�ʶ��ͨ·��</p>
+        <label class="button upload">ѡ����ͼƬ<input type="file" id="image" accept="image/*" hidden /></label><button id="clearImage" class="text-button">�Ƴ���ͼ</button>
+        <p id="imageStatus" class="status">δ�ϴ��ο�ͼ</p>
+      </section>
+      <section class="help"><div class="section-head"><span class="index">03</span><h2>�༭����</h2></div><p>�϶��ڵ����λ�ã�ѡ�нڵ��㡰���ӽڵ㡱���ٵ���һ���ڵ㡣����հ״������ӽڵ㡣������߿�ѡ�в�ɾ����</p></section>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-head"><div><span class="eyebrow">STRUCTURE VIEW</span><h2 id="viewTitle">��ϸ����</h2></div><div class="tabs"><button data-view="detailed" class="active">��ϸ����</button><button data-view="basic">��������</button></div></div>
+      <div class="canvas-wrap"><svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="��ͼ����ͼ"></svg><div class="canvas-hint" id="hint">ѡ��ڵ�����߿�ʼ�༭</div></div>
+      <div class="legend"><span><i class="dot attack"></i>��������</span><span><i class="dot defense"></i>���س���</span><span><i class="dot site"></i>����</span><span><i class="dot mid"></i>��·</span><span><i class="dot route"></i>·�� / �ռ�</span><span class="legend-last">���߱�ʾ���ͨ��</span></div>
+    </section>
+    <aside class="panel inspector"><section><div class="section-head"><span class="index">04</span><h2>������Ϣ</h2></div><div class="metric-grid"><div><strong id="nodeCount">0</strong><small>��ϸ�ڵ�</small></div><div><strong id="edgeCount">0</strong><small>����</small></div></div><div id="checks" class="checks"></div></section>
+      <section><div class="section-head"><span class="index">05</span><h2>�༭ѡ����</h2></div><div id="editor" class="empty">ѡ����ϸ�����еĽڵ�����ߡ��������˻�ͬ�����ɸ��¡�</div></section>
+      <section><div class="section-head"><span class="index">06</span><h2>������¼</h2></div><p class="note">���׶�ֻ��֤���˽ṹ����ά��ͼ���֡���ά���Ϳ����߻Һн�����һ�׶ν��롣</p><div id="variant" class="variant"></div></section>
+    </aside>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
+
