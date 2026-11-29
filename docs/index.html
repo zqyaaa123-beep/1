@@ -3,39 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FPS ��ͼ������ �� ����ʵ����</title>
+  <title>FPS 地图生成器 · 拓扑实验室</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="topbar">
-    <div><span class="eyebrow">FPS MAP GENERATOR / PROTOTYPE 01</span><h1>����ʵ����</h1></div>
-    <div class="top-actions"><button id="save" class="subtle">���� JSON</button><label class="button subtle">���� JSON<input type="file" id="import" accept="application/json,.json" hidden /></label></div>
+    <div><span class="eyebrow">FPS MAP GENERATOR / PROTOTYPE 01</span><h1>拓扑实验室</h1></div>
+    <div class="top-actions"><button id="save" class="subtle">导出 JSON</button><label class="button subtle">导入 JSON<input type="file" id="import" accept="application/json,.json" hidden /></label></div>
   </header>
   <main class="layout">
     <aside class="panel controls">
-      <section><div class="section-head"><span class="index">01</span><h2>��������</h2></div><p class="note">������ͨ�й�ϵ���ٹ۲��������ˡ���ǰ�̶�Ϊ A / B ˫���㡣</p>
-        <label>��ͼ��ģ <select id="scale"><option value="compact">����</option><option value="medium" selected>�е�</option><option value="large">����</option></select></label>
-        <label>·�߷ḻ�� <input type="range" id="routes" min="1" max="3" value="2" /><span id="routesText" class="value">2 / 3</span></label>
-        <label>�ռ��� <select id="layers"><option value="1">����</option><option value="2" selected>�ֲ�����</option><option value="3">����</option></select></label>
-        <button id="generate" class="primary wide">����������</button>
+      <section><div class="section-head"><span class="index">01</span><h2>生成条件</h2></div><p class="note">先生成通行关系，再观察两层拓扑。当前固定为 A / B 双包点。</p>
+        <label>地图规模 <select id="scale"><option value="compact">紧凑</option><option value="medium" selected>中等</option><option value="large">宽阔</option></select></label>
+        <label>路线丰富度 <input type="range" id="routes" min="1" max="3" value="2" /><span id="routesText" class="value">2 / 3</span></label>
+        <label>空间层次 <select id="layers"><option value="1">单层</option><option value="2" selected>局部二层</option><option value="3">三层</option></select></label>
+        <button id="generate" class="primary wide">生成新拓扑</button>
       </section>
-      <section><div class="section-head"><span class="index">02</span><h2>�ϴ��ο�ͼ</h2></div><p class="note">���ϴ�����ͼ��Ϊ����ͼ����ǰ�����Ӿ�ģ�ͷ����ϴ������Զ�ʶ��ͨ·��</p>
-        <label class="button upload">ѡ����ͼƬ<input type="file" id="image" accept="image/*" hidden /></label><button id="clearImage" class="text-button">�Ƴ���ͼ</button>
-        <p id="imageStatus" class="status">δ�ϴ��ο�ͼ</p>
+      <section><div class="section-head"><span class="index">02</span><h2>上传参考图</h2></div><p class="note">可上传俯视图作为描绘底图。当前尚无视觉模型服务，上传不会自动识别通路。</p>
+        <label class="button upload">选择俯视图片<input type="file" id="image" accept="image/*" hidden /></label><button id="clearImage" class="text-button">移除底图</button>
+        <p id="imageStatus" class="status">未上传参考图</p>
       </section>
-      <section class="help"><div class="section-head"><span class="index">03</span><h2>�༭����</h2></div><p>�϶��ڵ����λ�ã�ѡ�нڵ��㡰���ӽڵ㡱���ٵ���һ���ڵ㡣����հ״������ӽڵ㡣������߿�ѡ�в�ɾ����</p></section>
+      <section class="help"><div class="section-head"><span class="index">03</span><h2>编辑方法</h2></div><p>拖动节点调整位置；选中节点后点“连接节点”，再点另一个节点。点击空白处可添加节点。点击连线可选中并删除。</p></section>
     </aside>
     <section class="workspace">
-      <div class="workspace-head"><div><span class="eyebrow">STRUCTURE VIEW</span><h2 id="viewTitle">��ϸ����</h2></div><div class="tabs"><button data-view="detailed" class="active">��ϸ����</button><button data-view="basic">��������</button></div></div>
-      <div class="canvas-wrap"><svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="��ͼ����ͼ"></svg><div class="canvas-hint" id="hint">ѡ��ڵ�����߿�ʼ�༭</div></div>
-      <div class="legend"><span><i class="dot attack"></i>��������</span><span><i class="dot defense"></i>���س���</span><span><i class="dot site"></i>����</span><span><i class="dot mid"></i>��·</span><span><i class="dot route"></i>·�� / �ռ�</span><span class="legend-last">���߱�ʾ���ͨ��</span></div>
+      <div class="workspace-head"><div><span class="eyebrow">STRUCTURE VIEW</span><h2 id="viewTitle">详细拓扑</h2></div><div class="tabs"><button data-view="detailed" class="active">详细拓扑</button><button data-view="basic">基础拓扑</button></div></div>
+      <div class="canvas-wrap"><svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="地图拓扑图"></svg><div class="canvas-hint" id="hint">选择节点或连线开始编辑</div></div>
+      <div class="legend"><span><i class="dot attack"></i>进攻出生</span><span><i class="dot defense"></i>防守出生</span><span><i class="dot site"></i>包点</span><span><i class="dot mid"></i>中路</span><span><i class="dot route"></i>路线 / 空间</span><span class="legend-last">虚线表示跨层通行</span></div>
     </section>
-    <aside class="panel inspector"><section><div class="section-head"><span class="index">04</span><h2>������Ϣ</h2></div><div class="metric-grid"><div><strong id="nodeCount">0</strong><small>��ϸ�ڵ�</small></div><div><strong id="edgeCount">0</strong><small>����</small></div></div><div id="checks" class="checks"></div></section>
-      <section><div class="section-head"><span class="index">05</span><h2>�༭ѡ����</h2></div><div id="editor" class="empty">ѡ����ϸ�����еĽڵ�����ߡ��������˻�ͬ�����ɸ��¡�</div></section>
-      <section><div class="section-head"><span class="index">06</span><h2>������¼</h2></div><p class="note">���׶�ֻ��֤���˽ṹ����ά��ͼ���֡���ά���Ϳ����߻Һн�����һ�׶ν��롣</p><div id="variant" class="variant"></div></section>
+    <aside class="panel inspector"><section><div class="section-head"><span class="index">04</span><h2>方案信息</h2></div><div class="metric-grid"><div><strong id="nodeCount">0</strong><small>详细节点</small></div><div><strong id="edgeCount">0</strong><small>连接</small></div></div><div id="checks" class="checks"></div></section>
+      <section><div class="section-head"><span class="index">05</span><h2>编辑选中项</h2></div><div id="editor" class="empty">选择详细拓扑中的节点或连线。基础拓扑会同步归纳更新。</div></section>
+      <section><div class="section-head"><span class="index">06</span><h2>方案记录</h2></div><p class="note">本阶段只验证拓扑结构。二维地图布局、三维轴测和可行走灰盒将在下一阶段接入。</p><div id="variant" class="variant"></div></section>
     </aside>
   </main>
   <script src="./app.js" defer></script>
 </body>
 </html>
-
